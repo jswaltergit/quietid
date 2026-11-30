@@ -1891,3 +1891,15 @@ section.qid-section--mist { background: radial-gradient(38% 55% at 76% 52%, rgba
 html.qid-js .qid-track--static .qid-track__steps li > *, html.qid-js .qid-track--static .qid-track__notes { opacity: 1; animation: none !important; }
 html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-track--static .qid-track__steps li::after { transform: none; animation: none !important; }
 .qid-track-title + .qid-track--static { margin-top: 1.75rem; }
+
+/* ==========================================================================
+   FORTH feedback, Nov 30, 2026
+   ========================================================================== */
+
+/* F9 / F11 · Photo + copy layout (Home, Government, Enterprise): photo aligns to the top of the copy, not centred */
+@media (min-width: 1061px) { .qid-focus { align-items: start; } }
+
+/* F10 · Eyebrow underlines on dark grounds, site-wide: QuietID blue on navy and photo heroes (about 4:1),
+   white on the blue U.S.-based band, where QuietID blue would only reach 2:1 */
+.qid-kicker--light::before, .qid-page-hero .qid-eyebrow::before, .qid-hero .qid-eyebrow::before, .qid-close .qid-kicker::before, .qid-close .qid-eyebrow::before { background: var(--qid-signal); }
+.qid-biz .qid-kicker::before, .qid-biz .qid-kicker--light::before { background: var(--qid-white); }
