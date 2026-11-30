@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("qid-js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Start your free QuietID scan</title>
+  <title>Sign Up for QuietID</title>
   <meta name="description" content="See where your personal information is listed online, then choose a plan to remove it.">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -46,52 +46,17 @@
 
 <main id="main">
 
-  <!-- SIGNUP: four steps plus confirmation, all on one page -->
+  <!-- SIGNUP: plan, account, confirmation, all on one page (scan and results steps removed until the free scan is ready) -->
   <section class="qid-account" aria-labelledby="page-title" data-feedback="signup-hero">
     <div class="qid-wrap">
       <div class="qid-account__card qid-account__card--wide qid-stepper" data-stepper>
         <h1 id="page-title" class="qid-visually-hidden">Sign up for QuietID</h1>
         <ol class="qid-progress" aria-label="Sign-up progress">
-          <li>Scan</li><li>Results</li><li>Plan</li><li>Account</li>
+          <li>Plan</li><li>Account</li>
         </ol>
 
         <!-- SIGNUP-1 -->
-        <div data-step="1" aria-labelledby="s1-title">
-          <h2 id="s1-title">See Where You're Listed.</h2>
-          <p class="qid-account__lede">Enter your name and state. It takes about a minute.</p>
-          <form class="qid-scan" action="signup.html" method="get">
-          <div class="qid-scan__fields">
-            <label><span class="qid-visually-hidden">First Name</span><input name="first" autocomplete="given-name" placeholder="First Name" required></label>
-            <label><span class="qid-visually-hidden">Last Name</span><input name="last" autocomplete="family-name" placeholder="Last Name" required></label>
-            <label><span class="qid-visually-hidden">State</span>
-              <select name="state" autocomplete="address-level1" required>
-                <option value="">State</option>
-                <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DC</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
-              </select>
-            </label>
-          </div>
-          <button class="qid-btn qid-btn--primary qid-btn--block" type="submit">Start a Free Scan</button>
-          <p class="qid-scan__note">See where you're listed in about a minute. No card needed for the scan.</p>
-        </form>
-        </div>
-
-        <!-- SIGNUP-2 -->
-        <div data-step="2" aria-labelledby="s2-title">
-          <h2 id="s2-title" aria-live="polite" data-results-title>We Found You on <span class="qid-tbd">N</span> Sites.</h2>
-          <p class="qid-account__lede">These listings show details like your address, phone number, and relatives. Choose a plan and we'll start removing them.</p>
-          <ul class="qid-results">
-            <li><b>Whitepages</b><span>1412 M&bull;&bull;&bull; Ct, Arlington VA</span><span class="qid-chip qid-chip--exposed">Exposed</span></li>
-            <li><b>Spokeo</b><span>(703) 555-0148</span><span class="qid-chip qid-chip--exposed">Exposed</span></li>
-            <li><b>BeenVerified</b><span>jordan.ellis@example.com</span><span class="qid-chip qid-chip--exposed">Exposed</span></li>
-            <li><b>Radaris</b><span>M. Ellis, K. Ellis</span><span class="qid-chip qid-chip--exposed">Exposed</span></li>
-          </ul>
-          <p class="qid-results__more">Sample results shown. <span class="qid-tbd">Live scan results to come from QuietID</span></p>
-          <button class="qid-btn qid-btn--primary" type="button" data-next>Remove My Listings</button>
-          <button class="qid-back" type="button" data-back>Search Again</button>
-        </div>
-
-        <!-- SIGNUP-3 -->
-        <div data-step="3" aria-labelledby="s3-title">
+        <div data-step="1" aria-labelledby="s3-title">
           <h2 id="s3-title">Choose Your Coverage.</h2>
           <p class="qid-account__lede">Every plan includes unlimited removals and continuous monitoring.</p>
           <fieldset class="qid-choice" style="border:0;padding:0;margin-inline:0">
@@ -102,11 +67,10 @@
           </fieldset>
           <p class="qid-account__after" style="text-align:left">Protecting a team? <a href="plans-enterprise.html#demo">Book a Demo</a></p>
           <button class="qid-btn qid-btn--primary" type="button" data-next>Continue</button>
-          <button class="qid-back" type="button" data-back>Back</button>
         </div>
 
-        <!-- SIGNUP-4 -->
-        <form data-step="4" aria-labelledby="s4-title" action="#" method="post">
+        <!-- SIGNUP-2 -->
+        <form data-step="2" data-account aria-labelledby="s4-title" action="#" method="post">
           <h2 id="s4-title">Create Your Account.</h2>
           <div class="qid-form__grid">
             <div class="qid-field qid-form__full"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
@@ -119,8 +83,8 @@
           <button class="qid-back" type="button" data-back>Back</button>
         </form>
 
-        <!-- SIGNUP-5 -->
-        <div data-step="5" aria-labelledby="s5-title">
+        <!-- SIGNUP-3 -->
+        <div data-step="3" aria-labelledby="s5-title">
           <img class="qid-done-mark" src="assets/img/QuietID_Mark_Web.svg" alt="" width="64" height="64">
           <h2 id="s5-title">You're on Your Way to Quiet.</h2>
           <p class="qid-account__lede">We've started filing removal requests. Add past addresses and other phone numbers so we can find every listing.</p>

@@ -17,7 +17,7 @@
     ['.qid-plan', 'up', 130], ['.qid-plans__all', 'up', 0], ['.qid-steps__more', 'up', 0],
     ['.qid-biz__grid > div', 'up', 0], ['.qid-biz__list li', 'right', 90],
     ['.qid-faq-grid > div:first-child', 'up', 0], ['.qid-faq details', 'up', 70],
-    ['.qid-close h2', 'up', 0], ['.qid-close .qid-scan', 'up', 0], ['.qid-footer__top > div', 'up', 80],
+    ['.qid-close h2', 'up', 0], ['.qid-close__actions', 'up', 0], ['.qid-footer__top > div', 'up', 80],
     /* interior pages */
     ['.qid-feature', 'up', 90], ['.qid-split__copy', 'up', 0], ['.qid-mock', 'scale', 0], ['.qid-checks li', 'up', 70],
     ['.qid-points li', 'up', 110], ['.qid-tile', 'up', 120], ['.qid-proof > div', 'up', 100],
@@ -130,7 +130,7 @@
     document.querySelectorAll('[data-period-label]').forEach(function (l) { l.textContent = label; });
   });
 
-  /* Sign up: scan > results > plan > account > done, on one page. Prefills from the scan forms elsewhere. */
+  /* Sign up: plan > account > done, on one page. (Scan and results steps removed until the free scan is ready.) */
   var stepper = document.querySelector('[data-stepper]');
   if (stepper) {
     var steps = stepper.querySelectorAll('[data-step]');
@@ -144,15 +144,10 @@
         m.classList.toggle('is-current', i + 1 === n);
         if (i + 1 === n) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current');
       });
-      stepper.querySelector('.qid-progress').style.display = n > 4 ? 'none' : '';
+      stepper.querySelector('.qid-progress').style.display = n > marks.length ? 'none' : '';
       if (focus) { var h = stepper.querySelector('[data-step="' + n + '"] h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } }
     };
     var params = new URLSearchParams(location.search);
-    var scanForm = stepper.querySelector('.qid-scan');
-    ['first', 'last', 'state'].forEach(function (k) {
-      var v = params.get(k), f = scanForm && scanForm.elements[k];
-      if (v && f) f.value = v;
-    });
     var plan = params.get('plan');
     if (plan) { var r = stepper.querySelector('input[name="plan"][value="' + plan + '"]'); if (r) r.checked = true; }
     var syncPlan = function () {
@@ -161,12 +156,11 @@
     };
     stepper.querySelectorAll('input[name="plan"]').forEach(function (r) { r.addEventListener('change', syncPlan); });
     syncPlan();
-    if (scanForm) scanForm.addEventListener('submit', function (e) { e.preventDefault(); show(2, true); });
     stepper.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { show(current + 1, true); }); });
     stepper.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(current - 1, true); }); });
-    var acct = stepper.querySelector('form[data-step="4"]');
-    if (acct) acct.addEventListener('submit', function (e) { e.preventDefault(); show(5, true); });
-    show(params.get('first') && params.get('last') && params.get('state') ? 2 : 1, false);
+    var acct = stepper.querySelector('form[data-account]');
+    if (acct) acct.addEventListener('submit', function (e) { e.preventDefault(); show(steps.length, true); });
+    show(1, false);
   }
 
   /* Hero: two illustrative profiles. J. Ellis: scan finds the listings, then QuietID files removals and they clear.

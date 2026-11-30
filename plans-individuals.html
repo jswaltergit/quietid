@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("qid-js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QuietID for individuals and families</title>
-  <meta name="description" content="Remove your personal information from data broker and people-search sites, for yourself or your whole household. Start with a free scan. 100% U.S.-based data, personnel, and ownership, built by Veilant.">
+  <meta name="description" content="Remove your personal information from data broker and people-search sites, for yourself or your whole household. 100% U.S.-based data, personnel, and ownership, built by Veilant.">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -54,20 +54,10 @@
         <p class="qid-eyebrow">Individuals &amp; Families</p>
         <h1 id="page-title">Privacy for You and the People You Live With.</h1>
         <p class="qid-page-hero__lede">QuietID removes your personal information from data broker and people-search sites, then keeps checking so it stays&nbsp;off. Cover yourself, or your whole household on one&nbsp;plan.</p>
-        <form class="qid-scan" action="signup.html" method="get">
-          <div class="qid-scan__fields">
-            <label><span class="qid-visually-hidden">First Name</span><input name="first" autocomplete="given-name" placeholder="First Name" required></label>
-            <label><span class="qid-visually-hidden">Last Name</span><input name="last" autocomplete="family-name" placeholder="Last Name" required></label>
-            <label><span class="qid-visually-hidden">State</span>
-              <select name="state" autocomplete="address-level1" required>
-                <option value="">State</option>
-                <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DC</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
-              </select>
-            </label>
-          </div>
-          <button class="qid-btn qid-btn--primary qid-btn--block" type="submit">Start a Free Scan</button>
-          <p class="qid-scan__note">See where you're listed in about a minute. No card needed for the scan.</p>
-        </form>
+        <div class="qid-page-hero__actions">
+          <a class="qid-btn qid-btn--primary" href="signup.html">Sign Up</a>
+          <a class="qid-btn qid-btn--outline" href="#plans">See Plans</a>
+        </div>
       </div>
       <aside class="qid-hero-card" aria-labelledby="takedown-title">
         <h2 id="takedown-title">What We Remove</h2>
@@ -145,7 +135,7 @@
   </section>
 
   <!-- INDIV-2 PLANS -->
-  <section class="qid-section qid-section--gray" aria-labelledby="plans-title" data-feedback="ind-plans">
+  <section class="qid-section qid-section--gray" id="plans" aria-labelledby="plans-title" data-feedback="ind-plans">
     <div class="qid-wrap">
       <div class="qid-section__head">
         <h2 id="plans-title">Choose Your Coverage.</h2>
@@ -192,7 +182,6 @@
         <details><summary>What's the difference between the plans?</summary><p>Coverage. All three include every feature. Individual covers one person, Duo covers two, and Family covers up to 5 people in one household, each with their own dashboard, on one bill.</p></details>
         <details><summary>Can I start with Individual and upgrade later?</summary><p>Yes. Upgrade from your account settings and invite the people you want to add.</p></details>
         <details><summary>What information do I need to provide?</summary><p>Your name, address, phone numbers, and email. The more we have, the more listings we can match and remove.</p></details>
-        <details><summary>Is the free scan really free?</summary><p>Yes. The scan shows where you're listed, with no card required. You only pay if you choose a plan to remove the listings.</p></details>
       </div>
     </div>
   </section>
@@ -201,21 +190,12 @@
     <div class="qid-wrap qid-close__grid">
       <div>
         <h2 id="close-title">Protection Starts Today.</h2>
-        <p class="qid-close__sub">See where you're listed in about a minute.<br>No card needed for the scan.</p>
+        <p class="qid-close__sub">Choose a plan and we'll start removing your information.</p>
       </div>
-      <form class="qid-scan" action="signup.html" method="get">
-          <div class="qid-scan__fields">
-            <label><span class="qid-visually-hidden">First Name</span><input name="first" autocomplete="given-name" placeholder="First Name" required></label>
-            <label><span class="qid-visually-hidden">Last Name</span><input name="last" autocomplete="family-name" placeholder="Last Name" required></label>
-            <label><span class="qid-visually-hidden">State</span>
-              <select name="state" autocomplete="address-level1" required>
-                <option value="">State</option>
-                <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DC</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
-              </select>
-            </label>
-          </div>
-          <button class="qid-btn qid-btn--primary qid-btn--block" type="submit">Start a Free Scan</button>
-        </form>
+      <div class="qid-close__actions">
+        <a class="qid-btn qid-btn--primary" href="signup.html">Sign Up</a>
+        <a class="qid-btn qid-btn--outline" href="pricing.html">See Pricing</a>
+      </div>
     </div>
   </section>
 

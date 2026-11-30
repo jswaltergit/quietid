@@ -1903,3 +1903,9 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
    white on the blue U.S.-based band, where QuietID blue would only reach 2:1 */
 .qid-kicker--light::before, .qid-page-hero .qid-eyebrow::before, .qid-hero .qid-eyebrow::before, .qid-close .qid-kicker::before, .qid-close .qid-eyebrow::before { background: var(--qid-signal); }
 .qid-biz .qid-kicker::before, .qid-biz .qid-kicker--light::before { background: var(--qid-white); }
+
+/* Free scan removed site-wide (Nov 30): closing CTA bands carry buttons instead of the scan form */
+.qid-close__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
+.qid-close__actions .qid-btn--outline { color: var(--qid-white); }
+@media (max-width: 1060px) { .qid-close__actions { justify-content: flex-start; } }
+.qid-progress { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
