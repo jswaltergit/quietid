@@ -1999,3 +1999,10 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
   .qid-article-lead .qid-res-ph { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .qid-res-card:hover { transform: none; } }
+
+/* Resources page (Dec 3): white page, one heading, no navy hero */
+.qid-res-page { padding-top: clamp(3rem, 6vw, 5rem); }
+.qid-res-intro { max-width: 44rem; margin-bottom: 2rem; }
+.qid-res-intro h1 { font-size: var(--qid-step-5); font-weight: 600; letter-spacing: -.032em; }
+.qid-res-intro p { margin-top: 1.25rem; font-size: var(--qid-step-1); color: var(--qid-slate); line-height: 1.55; }
+.qid-res-page .qid-res-filter-row { justify-content: flex-start; }
