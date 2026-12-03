@@ -2011,3 +2011,10 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
   .qid-res-filter button { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; padding: .7rem 1.1rem; border: 1px solid rgba(20, 28, 81, .18); background: var(--qid-white); }
   .qid-res-filter button[aria-pressed="true"] { border-color: var(--qid-navy); }
 }
+
+/* Resource cards (Dec 3): category and date together at the foot, under a thin rule; no read time */
+.qid-res-card__foot { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(20, 28, 81, .12); }
+.qid-res-card__body > p:not(.qid-res-tag):not(.qid-res-meta) { margin-bottom: .75rem; }
+.qid-res-card .qid-res-card__foot .qid-res-meta { margin-top: 0; padding-top: 0; }
+.qid-res-card--featured .qid-res-card__foot { margin-top: .75rem; }
+.qid-res-card--featured .qid-res-card__foot .qid-res-meta { margin-top: 0; }
