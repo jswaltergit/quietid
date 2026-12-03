@@ -24,7 +24,8 @@
     ['.qid-band__copy', 'up', 0], ['.qid-form', 'scale', 0], ['.qid-compare-wrap', 'up', 0],
     ['.qid-process > li', 'up', 0], ['.qid-timeline li', 'up', 140], ['.qid-limits > div', 'up', 120],
     ['.qid-principles li', 'up', 120], ['.qid-story__mark', 'scale', 0], ['.qid-person', 'up', 90],
-    ['.qid-photo-wrap', 'scale', 0], ['.qid-photo', 'scale', 0], ['.qid-focus__copy', 'up', 0]
+    ['.qid-photo-wrap', 'scale', 0], ['.qid-photo', 'scale', 0], ['.qid-focus__copy', 'up', 0],
+    ['.qid-res-card', 'up', 90]
   ];
   var tagged = [];
   groups.forEach(function (g) {
@@ -355,4 +356,25 @@
   /* re-measure once the entrance animations (which move both elements) have finished */
   heroes.forEach(function (h) { h.addEventListener('animationend', align); });
   setTimeout(align, 1600);
+})();
+
+/* Resources: audience filter tabs */
+(function () {
+  var bar = document.querySelector('[data-res-filter]');
+  if (!bar) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-res-audience]'));
+  var empty = document.querySelector('.qid-res-empty');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var f = b.getAttribute('data-filter');
+    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = f === 'all' || c.getAttribute('data-res-audience') === f;
+      c.hidden = !hit;
+      if (hit) { shown += 1; c.classList.add('is-in'); }
+    });
+    if (empty) empty.hidden = shown > 0;
+  });
 })();
