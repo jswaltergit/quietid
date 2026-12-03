@@ -2018,3 +2018,21 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-res-card .qid-res-card__foot .qid-res-meta { margin-top: 0; padding-top: 0; }
 .qid-res-card--featured .qid-res-card__foot { margin-top: .75rem; }
 .qid-res-card--featured .qid-res-card__foot .qid-res-meta { margin-top: 0; }
+
+/* Resources (Dec 3, round 4): gray filter bar, tighter card corners, no category dots, no shadows */
+.qid-res-bar { background: var(--qid-mist); border-bottom: 1px solid rgba(20, 28, 81, .06); padding: 1rem 0; }
+.qid-res-bar .qid-res-filter-row { margin-bottom: 0; justify-content: flex-start; }
+.qid-res-filter.qid-billing--light { box-shadow: none; }
+.qid-res-card, .qid-res-card:hover { border-radius: var(--qid-radius); box-shadow: none; transform: none; }
+.qid-res-card { transition: border-color .2s ease; }
+.qid-res-card:hover { border-color: rgba(20, 28, 81, .35); }
+.qid-res-card:hover h3 { color: var(--qid-blue); }
+.qid-res-card h3 { transition: color .2s ease; }
+.qid-res-tag { letter-spacing: .04em; }
+.qid-res-tag::before { content: none; }
+.qid-article-lead .qid-res-ph, .qid-article__figure .qid-res-ph, .qid-article__box, .qid-article__cta { border-radius: var(--qid-radius); }
+.qid-res-page .qid-btn--primary, .qid-res-bar .qid-btn--primary { box-shadow: none; }
+@media (max-width: 600px) {
+  .qid-res-bar .qid-res-filter-row { margin-inline: calc(-1 * var(--qid-gutter)); }
+  .qid-res-bar .qid-res-filter { padding-bottom: 0; }
+}
