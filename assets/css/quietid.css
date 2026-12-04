@@ -2040,3 +2040,27 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* Dec 3, 2026 (Jeff): no drop shadows anywhere on the site. Cards that lifted on hover now darken their border instead. */
 .qid-plan:hover, .qid-principles li:hover { transform: none; border-color: rgba(20, 28, 81, .3) !important; }
 .qid-plan--featured:hover { border-color: transparent !important; }
+
+/* Dec 4, 2026: FORTH Feedback round (F12–F23, #1) */
+/* #1 Outline buttons on dark grounds: navy text on the white hover so the label stays legible */
+.qid-hero__actions .qid-btn--outline:hover, .qid-close__actions .qid-btn--outline:hover, .qid-btn--outline:hover { color: var(--qid-navy); }
+/* F13, F15: drop shadows back on elements that float over a photo or the page */
+.qid-callout { box-shadow: 0 18px 40px rgba(20, 28, 81, .22); }
+.qid-hero--video .qid-exposure { box-shadow: 0 30px 70px rgba(3, 8, 40, .45), 0 0 0 1px rgba(169, 207, 255, .35); }
+.qid-track--play { box-shadow: 0 30px 60px rgba(20, 28, 81, .14); }
+/* F14, F21: icons gone from step rows; thicker gradient rule above them */
+.qid-step::after { height: 4px !important; top: -4px !important; }
+.qid-step { border-top-width: 4px !important; }
+/* F19: What QuietID Does, each feature in its own white box, larger titles */
+.qid-features--boxed { gap: 1.25rem; border: 0; }
+.qid-features--boxed > .qid-feature, .qid-features--boxed > .qid-feature:nth-child(n) { padding: 2rem; border: 0; border-radius: 7px; background: var(--qid-white); }
+.qid-features--boxed > .qid-feature::before { display: none !important; }
+.qid-features--boxed .qid-feature h3 { font-size: var(--qid-step-2); }
+/* F23: How We Work cards, no icons, larger titles in Veilant blue */
+.qid-principles h3 { margin-top: 0; font-size: 1.625rem; color: var(--qid-blue); }
+/* F22: Coverage That Follows the Risk, no icons, navy band down the left of each card */
+.qid-tile { border-radius: 7px; border: 0; border-left: 12px solid var(--qid-navy); }
+.qid-tile h3 { margin-top: 0; }
+/* F12: dot field on the How It Works and Pricing headers, more visible */
+.qid-page-hero--field .qid-hero__field { opacity: 1; filter: brightness(2.2) saturate(1.1); -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, #000 45%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, #000 45%); }
+.qid-page-hero--field::before { background: linear-gradient(90deg, rgba(20, 28, 81, .95) 0%, rgba(20, 28, 81, .7) 45%, rgba(20, 28, 81, .25) 100%), url("../img/hero-data-landscape.jpg") center 70% / cover no-repeat; }
