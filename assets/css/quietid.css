@@ -2068,3 +2068,6 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-features--boxed > .qid-feature, .qid-features--boxed > .qid-feature:nth-child(n) { border-left: 12px solid var(--qid-navy); }
 /* F25: How We Work in the same open, ruled row as More Control Over Your Exposure (titles stay Veilant blue) */
 .qid-steps--principles .qid-step h3 { color: var(--qid-blue); }
+/* Dec 4, 2026: Jeff's plan icons (full tiles) replace the tinted icon chips */
+.qid-plan__chip, .qid-plan--dark .qid-plan__chip, .qid-plan--org .qid-plan__chip, .qid-plan--dark.qid-plan--org .qid-plan__chip, .qid-plan--dark.qid-plan--gov .qid-plan__chip { width: 2.75rem; height: 2.75rem; padding: 0; border-radius: .15rem; background: none; overflow: hidden; }
+.qid-plan__chip img { display: block; width: 100%; height: 100%; }
