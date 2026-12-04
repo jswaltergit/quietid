@@ -2064,3 +2064,7 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F12: dot field on the How It Works and Pricing headers, more visible */
 .qid-page-hero--field .qid-hero__field { opacity: 1; filter: brightness(2.2) saturate(1.1); -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, #000 45%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, #000 45%); }
 .qid-page-hero--field::before { background: linear-gradient(90deg, rgba(20, 28, 81, .95) 0%, rgba(20, 28, 81, .7) 45%, rgba(20, 28, 81, .25) 100%), url("../img/hero-data-landscape.jpg") center 70% / cover no-repeat; }
+/* F24: navy stripe down the left of each What QuietID Does card */
+.qid-features--boxed > .qid-feature, .qid-features--boxed > .qid-feature:nth-child(n) { border-left: 12px solid var(--qid-navy); }
+/* F25: How We Work in the same open, ruled row as More Control Over Your Exposure (titles stay Veilant blue) */
+.qid-steps--principles .qid-step h3 { color: var(--qid-blue); }
