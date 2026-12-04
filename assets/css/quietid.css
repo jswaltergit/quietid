@@ -2071,14 +2071,3 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* Dec 4, 2026: Jeff's plan icons (full tiles) replace the tinted icon chips */
 .qid-plan__chip, .qid-plan--dark .qid-plan__chip, .qid-plan--org .qid-plan__chip, .qid-plan--dark.qid-plan--org .qid-plan__chip, .qid-plan--dark.qid-plan--gov .qid-plan__chip { width: 2.75rem; height: 2.75rem; padding: 0; border-radius: .15rem; background: none; overflow: hidden; }
 .qid-plan__chip img { display: block; width: 100%; height: 100%; }
-/* F27: homepage audience cards, page hero photo faded into the color band with the title on it */
-.qid-plan--photo { overflow: hidden; }
-.qid-plan--photo::before { display: none; }
-.qid-plan__band { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 9.5rem; margin: -2rem -2rem 1.5rem; padding: 1.5rem 2rem 1.35rem; background: var(--plan-band, var(--qid-blue)); }
-.qid-plan--gov .qid-plan__band { --plan-band: #4d63e8; }
-.qid-plan--org .qid-plan__band { --plan-band: var(--qid-sky); }
-.qid-plan--ind .qid-plan__band { --plan-band: var(--qid-blue); }
-.qid-plan__band picture, .qid-plan__band img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.qid-plan__band img { opacity: .3; mix-blend-mode: luminosity; }
-.qid-plan--photo .qid-plan__band h3 { margin: 0; color: var(--qid-white); }
-.qid-plan__band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 28, 81, 0) 35%, rgba(20, 28, 81, .4) 100%); }
