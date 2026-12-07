@@ -2123,3 +2123,15 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
   .qid-account__row { flex-direction: column; align-items: flex-start; gap: .75rem; }
   .qid-account .qid-btn--quiet { white-space: normal; text-align: center; line-height: 1.25; font-size: .9375rem; padding: .6rem 1rem !important; }
 }
+
+/* QA Dec 7: Compare Plans on phones — feature column stays in view while the plans scroll, a hint says the table
+   scrolls, and the scroll box takes keyboard focus. Bigger tap targets for small text links. */
+.qid-compare-hint { display: none; }
+.qid-compare-wrap:focus-visible { outline: 3px solid #5a9de0; outline-offset: 3px; }
+@media (max-width: 920px) {
+  .qid-compare-hint { display: block; margin: 0 0 .75rem; font-size: var(--qid-step--1); font-weight: 500; color: var(--qid-slate); }
+  .qid-compare thead th:first-child, .qid-compare th[scope="row"] { position: sticky; left: 0; z-index: 1; min-width: 9.5rem; max-width: 11rem; padding-left: 1rem; padding-right: 1rem; background: linear-gradient(to left, var(--qid-hair) 1px, var(--qid-white) 1px); }
+  .qid-compare tbody tr:hover th[scope="row"] { background: linear-gradient(to left, var(--qid-hair) 1px, #fafbfe 1px); }
+  .qid-compare td a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .qid-article__share a, .qid-article-back { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}

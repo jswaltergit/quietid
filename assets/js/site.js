@@ -150,6 +150,7 @@
     };
     var params = new URLSearchParams(location.search);
     var plan = params.get('plan');
+    if (plan && !/^[a-z-]+$/.test(plan)) plan = null; /* only plan slugs (individual, duo, family) */
     if (plan) { var r = stepper.querySelector('input[name="plan"][value="' + plan + '"]'); if (r) r.checked = true; }
     var syncPlan = function () {
       var c = stepper.querySelector('input[name="plan"]:checked');
@@ -178,17 +179,28 @@
   var bar = panel.querySelector('[data-progress]');
   var nameEl = panel.querySelector('.qid-exposure__name');
   var DONE = 'No Longer Visible';
+  /* The second profile and both end lines come from the card's hidden .qid-exposure__alt markup, so they can be
+     edited like the rest of the card (WordPress: click-to-edit). The values below are the fallback. */
+  var alt = panel.querySelector('.qid-exposure__alt');
+  var txt = function (el, sel, d) { var n = el && el.querySelector(sel); return n ? n.textContent.trim() : d; };
   var profiles = [
     { name: nameEl ? nameEl.textContent : '', rows: rows.map(function (r) {
         return { site: r.querySelector('.qid-row__site').textContent, label: r.querySelector('.qid-row__data small').textContent, value: r.querySelector('[data-redact]').textContent };
-      }), outcome: rows.map(function () { return 'gone'; }), end: "Gone Quiet. We'll Keep Watching." },
-    { name: 'R. Moreno, Silver Spring, MD', rows: [
+      }), outcome: rows.map(function () { return 'gone'; }), end: txt(alt, ':scope > [data-end]', "Gone Quiet. We’ll Keep Watching.") }
+  ];
+  var extra = alt ? Array.prototype.slice.call(alt.querySelectorAll('[data-profile]')) : [];
+  extra.forEach(function (el) {
+    var items = Array.prototype.slice.call(el.querySelectorAll('li'));
+    profiles.push({ name: txt(el, '[data-name]', ''), rows: items.map(function (li) {
+        return { site: txt(li, '[data-site]', ''), label: txt(li, 'small', ''), value: txt(li, '[data-value]', '') };
+      }), outcome: items.map(function (li) { return li.getAttribute('data-outcome') === 'pending' ? 'pending' : 'gone'; }), end: txt(el, '[data-end]', '') });
+  });
+  if (!extra.length) profiles.push({ name: 'R. Moreno, Silver Spring, MD', rows: [
         { site: 'Whitepages', label: 'Home Address', value: '27 W••• Ave, Silver Spring' },
         { site: 'Spokeo', label: 'Cell Phone', value: '(555) 555-0187' },
         { site: 'BeenVerified', label: 'Email', value: 'r.moreno@example.com' },
         { site: 'Radaris', label: 'Household', value: 'A. Moreno, L. Moreno' }
-      ], outcome: ['gone', 'pending', 'gone', 'pending'], end: '2 Pending. Still Checking.' }
-  ];
+      ], outcome: ['gone', 'pending', 'gone', 'pending'], end: '2 Pending. Still Checking.' });
   var cur = 0;
   var timers = [];
   var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
