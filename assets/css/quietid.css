@@ -2111,3 +2111,7 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F37: larger plan names on the plan cards (Pricing and Individuals & Families) */
 .qid-plan h3 { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; }
 .qid-plans--home .qid-plan h3 { font-size: 1.75rem; line-height: 1.15; }
+
+/* FORTH Feedback F38: article hero is plain navy, no dot pattern */
+.qid-article-hero::before { background: var(--qid-navy); }
+.qid-article-hero .qid-hero__field { display: none; }
