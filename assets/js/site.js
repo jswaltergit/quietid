@@ -154,6 +154,8 @@
     var syncPlan = function () {
       var c = stepper.querySelector('input[name="plan"]:checked');
       stepper.querySelector('[data-plan-name]').textContent = c ? c.parentNode.querySelector('strong').textContent : 'Individual';
+      var pp = stepper.querySelector('[data-plan-price]'), em = c && c.parentNode.querySelector('em');
+      if (pp && em) pp.textContent = em.textContent.split(' /')[0];
     };
     stepper.querySelectorAll('input[name="plan"]').forEach(function (r) { r.addEventListener('change', syncPlan); });
     syncPlan();

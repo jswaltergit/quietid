@@ -2076,3 +2076,6 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-plans--home .qid-plan, .qid-plans--home .qid-plan + .qid-plan { padding-top: 5.5rem; }
 /* F28: drop shadow back on the Your Name Is All It Takes infographic */
 .qid-record { box-shadow: 0 30px 60px rgba(20, 28, 81, .14) !important; }
+/* Annual-only pricing: Monthly/Annual toggle off (WordPress: Settings > QuietID turns it back on) */
+.qid-billing-row[hidden] { display: none !important; }
+.qid-billing-off .qid-price-period { display: none; }
