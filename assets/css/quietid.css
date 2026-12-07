@@ -2098,3 +2098,8 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F33: Resources listing on a light gray page; the filter bar stays a step darker so it still reads as its own band */
 .qid-res-page { background: #f5f6fa; }
 .qid-res-bar { background: #e6e8f2; border-bottom-color: rgba(20, 28, 81, .08); }
+
+/* F34: bulleted lists in body copy use small square QuietID-blue bullets (articles now, any future body-copy lists too) */
+.qid-article ul:not(.qid-checks) { list-style: none; padding-left: 1.35rem; }
+.qid-article ul:not(.qid-checks) > li { position: relative; }
+.qid-article ul:not(.qid-checks) > li::before { content: ""; position: absolute; left: -1.35rem; top: calc(.85em - 3px); width: 6px; height: 6px; background: var(--qid-signal); }
