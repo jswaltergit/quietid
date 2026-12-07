@@ -1962,6 +1962,9 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-article-hero .qid-res-meta { margin-top: 1.5rem; color: rgba(255, 255, 255, .7); }
 .qid-article-lead { margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
 .qid-article-lead .qid-res-ph { aspect-ratio: 16 / 9; border-radius: 1rem; }
+.qid-res-card__media picture, .qid-res-card__media img { display: block; width: 100%; height: 100%; }
+.qid-res-card__media img { object-fit: cover; }
+.qid-article-lead__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--qid-radius); }
 .qid-article-lead figcaption, .qid-article__figure figcaption { margin-top: .75rem; font-size: var(--qid-step--1); color: var(--qid-slate); }
 .qid-article-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .qid-article { max-width: 42rem; margin-inline: auto; font-size: 1.125rem; line-height: 1.7; }
