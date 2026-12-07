@@ -2091,3 +2091,10 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-article-head__lede { margin-top: 1.25rem; max-width: 42rem; font-size: var(--qid-step-1); line-height: 1.55; color: var(--qid-slate); }
 .qid-article-head__foot { margin-top: 2rem; max-width: 42rem; }
 .qid-article-head__foot .qid-res-meta { margin: 0; }
+
+/* F32: the article header's light gray runs down behind the top half of the lead image */
+.qid-article-section { padding-top: 0; background: linear-gradient(var(--qid-mist), var(--qid-mist)) top / 100% calc(min(100vw - 2 * var(--qid-gutter), var(--qid-max)) * 9 / 32) no-repeat; }
+
+/* F33: Resources listing on a light gray page; the filter bar stays a step darker so it still reads as its own band */
+.qid-res-page { background: #f5f6fa; }
+.qid-res-bar { background: #e6e8f2; border-bottom-color: rgba(20, 28, 81, .08); }
