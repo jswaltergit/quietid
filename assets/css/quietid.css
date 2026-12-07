@@ -2074,3 +2074,5 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F27 (revised): homepage audience cards, icons removed, titles a little larger */
 .qid-plans--home .qid-plan h3 { font-size: 1.75rem; line-height: 1.15; }
 .qid-plans--home .qid-plan, .qid-plans--home .qid-plan + .qid-plan { padding-top: 5.5rem; }
+/* F28: drop shadow back on the Your Name Is All It Takes infographic */
+.qid-record { box-shadow: 0 30px 60px rgba(20, 28, 81, .14) !important; }
