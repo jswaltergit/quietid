@@ -2103,3 +2103,7 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-article ul:not(.qid-checks) { list-style: none; padding-left: 1.35rem; }
 .qid-article ul:not(.qid-checks) > li { position: relative; }
 .qid-article ul:not(.qid-checks) > li::before { content: ""; position: absolute; left: -1.35rem; top: calc(.85em - 3px); width: 6px; height: 6px; background: var(--qid-signal); }
+
+/* F35, F36: less space between article subheads and the text that follows */
+.qid-article > h2 + * { margin-top: .75rem; }
+.qid-article > h3 + * { margin-top: .5rem; }
