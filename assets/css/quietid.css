@@ -2079,3 +2079,13 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* Annual-only pricing: Monthly/Annual toggle off (WordPress: Settings > QuietID turns it back on) */
 .qid-billing-row[hidden] { display: none !important; }
 .qid-billing-off .qid-price-period { display: none; }
+
+/* Article header (F30, F31): navy band holds only the back link; title, lede, category and date on light gray */
+.qid-article-hero.qid-page-hero--short { padding-top: 2rem; padding-bottom: 2rem; min-height: 0; }
+.qid-article-hero .qid-article-back { margin-bottom: 0; }
+.qid-article-head { background: var(--qid-mist); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2.25rem, 4vw, 3rem); }
+.qid-article-head__inner { max-width: 52rem; }
+.qid-article-head h1 { font-size: var(--qid-step-4); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+.qid-article-head__lede { margin-top: 1.25rem; max-width: 42rem; font-size: var(--qid-step-1); line-height: 1.55; color: var(--qid-slate); }
+.qid-article-head__foot { margin-top: 2rem; max-width: 42rem; }
+.qid-article-head__foot .qid-res-meta { margin: 0; }
