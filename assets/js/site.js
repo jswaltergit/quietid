@@ -392,3 +392,51 @@
     if (empty) empty.hidden = shown > 0;
   });
 })();
+
+/* Mobile review #4: Compare Plans on phones — plan tabs over one list, built from the table (CSS shows it up to 720px) */
+(function () {
+  var table = document.querySelector('.qid-compare--5');
+  if (!table) return;
+  var wrap = table.closest('.qid-compare-wrap'), section = wrap.parentNode;
+  var heads = [].slice.call(table.querySelectorAll('thead th')).slice(1);
+  var rows = [].slice.call(table.querySelectorAll('tbody tr'));
+  var groups = [{ label: 'For Individuals and Households', cols: ['ind', 'duo', 'fam'] }, { label: 'For Agencies and Organizations', cols: ['gov', 'org'] }];
+  var tabs = document.createElement('div'); tabs.className = 'qid-plan-tabs';
+  var list = document.createElement('div'); list.className = 'qid-plan-list'; list.id = 'qid-plan-list'; list.setAttribute('role', 'tabpanel');
+  var buttons = [];
+  function key(h) { var m = h.className.match(/qid-col--(\w+)/); return m ? m[1] : ''; }
+  function name(h) { return h.childNodes[0].textContent.trim(); }
+  function show(i) {
+    var h = heads[i], sub = h.querySelector('small');
+    buttons.forEach(function (b) { var on = +b.dataset.i === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    list.className = 'qid-plan-list qid-col--' + key(h);
+    list.setAttribute('aria-labelledby', 'qid-plan-tab-' + i);
+    var html = '<div class="qid-plan-list__head"><h3>' + name(h) + '</h3>' + (sub ? '<p>' + sub.textContent + '</p>' : '') + '</div><dl>';
+    rows.forEach(function (r) {
+      var c = r.children[i + 1];
+      html += '<div class="qid-plan-list__row' + (c.querySelector('.qid-no') ? ' is-no' : '') + '"><dt>' + r.children[0].innerHTML + '</dt><dd>' + c.innerHTML + '</dd></div>';
+    });
+    list.innerHTML = html + '</dl>';
+  }
+  groups.forEach(function (g) {
+    var box = document.createElement('div'); box.className = 'qid-plan-tabs__group';
+    box.innerHTML = '<p class="qid-plan-tabs__label">' + g.label + '</p>';
+    var row = document.createElement('div'); row.className = 'qid-plan-tabs__row'; row.setAttribute('role', 'tablist'); row.setAttribute('aria-label', g.label);
+    heads.forEach(function (h, i) {
+      if (g.cols.indexOf(key(h)) < 0) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'qid-plan-tab-' + i; b.dataset.i = i; b.textContent = name(h);
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'qid-plan-list');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var k = buttons.indexOf(b), n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : -2;
+        if (n === -2) return; e.preventDefault(); n = (n + buttons.length) % buttons.length; show(+buttons[n].dataset.i); buttons[n].focus();
+      });
+      buttons.push(b); row.appendChild(b);
+    });
+    box.appendChild(row); tabs.appendChild(box);
+  });
+  section.insertBefore(tabs, wrap); section.insertBefore(list, wrap);
+  section.classList.add('qid-compare-js');
+  show(0);
+})();

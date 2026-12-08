@@ -2135,3 +2135,41 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
   .qid-compare td a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .qid-article__share a, .qid-article-back { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* Mobile review #3: on phones the hero text spans the full width, so the dot field and landscape fade top-to-bottom
+   (quieter behind the copy, full at the bottom); Pricing and How It Works heroes get extra room at the bottom for it */
+@media (max-width: 720px) {
+  .qid-page-hero--field .qid-hero__field { -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, .25) 50%, #000 100%); mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, .25) 50%, #000 100%); }
+  .qid-page-hero--field::before { background: linear-gradient(180deg, rgba(20, 28, 81, .95) 0%, rgba(20, 28, 81, .82) 50%, rgba(20, 28, 81, .3) 100%), url("../img/hero-data-landscape.jpg") center 70% / cover no-repeat; }
+  .qid-page-hero--field:not(.qid-res-hero):not(.qid-article-hero) { padding-bottom: 7rem; }
+}
+
+/* Mobile review #4: Compare Plans on phones = plan tabs (two groups, as on the Pricing cards) over one list for the
+   chosen plan. Built by site.js from the table, which stays the only copy of the data; the table shows from 721px up. */
+.qid-plan-tabs, .qid-plan-list { display: none; }
+@media (max-width: 720px) {
+  .qid-compare-js .qid-compare-wrap, .qid-compare-js .qid-compare-hint { display: none !important; }
+  .qid-compare-js .qid-plan-tabs, .qid-compare-js .qid-plan-list { display: block; }
+  .qid-plan-tabs { margin-top: 1.5rem; }
+  .qid-plan-tabs__group + .qid-plan-tabs__group { margin-top: 1rem; }
+  .qid-plan-tabs__label { margin: 0 0 .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--qid-slate); }
+  .qid-plan-tabs__row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .qid-plan-tabs button { min-height: 2.75rem; padding: 0 1rem; font: 500 .875rem/1 var(--qid-font); border-radius: 999px; border: 1px solid #c9cbe0; background: var(--qid-white); color: var(--qid-navy); cursor: pointer; }
+  .qid-plan-tabs button { -webkit-tap-highlight-color: transparent; }
+  .qid-plan-tabs button[aria-selected="true"], .qid-plan-tabs button[aria-selected="true"]:hover { background: var(--qid-navy); border-color: var(--qid-navy); color: var(--qid-white); }
+  .qid-plan-tabs button:focus-visible { outline: 3px solid #5a9de0; outline-offset: 2px; }
+  .qid-plan-list { margin-top: 1.25rem; background: var(--qid-white); border: 1px solid var(--qid-hair); border-top: 4px solid var(--col, var(--qid-blue)); border-radius: 1rem; overflow: hidden; }
+  .qid-plan-list.qid-col--ind { --col: var(--qid-blue); } .qid-plan-list.qid-col--duo { --col: #3f9e85; } .qid-plan-list.qid-col--fam { --col: #8a5fa3; }
+  .qid-plan-list.qid-col--gov { --col: #4d63e8; } .qid-plan-list.qid-col--org { --col: #2f7bff; }
+  .qid-plan-list__head { padding: 1.25rem 1.25rem 1rem; }
+  .qid-plan-list__head h3 { margin: 0; font-size: 1.5rem; }
+  .qid-plan-list__head p { margin: .25rem 0 0; color: var(--qid-slate); font-size: var(--qid-step--1); }
+  .qid-plan-list dl { margin: 0; }
+  .qid-plan-list__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.25rem; border-top: 1px solid var(--qid-hair); font-size: .9375rem; }
+  .qid-plan-list__row dt { color: var(--qid-navy); }
+  .qid-plan-list__row dd { flex: none; max-width: 45%; margin: 0; text-align: right; color: var(--qid-slate); }
+  .qid-plan-list__row.is-no dt { color: #9aa0b5; }
+  .qid-plan-list .qid-yes { display: inline-block; width: 1rem; height: .55rem; border: solid var(--col); border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -2px); }
+  .qid-plan-list .qid-no { display: inline-block; width: .8rem; height: 2px; background: #c9cbe0; vertical-align: middle; }
+  .qid-plan-list dd a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
