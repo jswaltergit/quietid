@@ -2222,8 +2222,8 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F54: tile body text at the card-body size */
 .qid-tile p { font-size: var(--qid-step-0); }
 
-/* F45: plan description on the blue Organizations card passes 4.5:1 */
-.qid-plan--dark .qid-plan__who { color: rgba(255, 255, 255, .8); }
+/* F45: plan description on the dark plan cards in white (Jeff's direction) */
+.qid-plan--dark .qid-plan__who { color: var(--qid-white); }
 
 /* F42: equal text widths in the four-column step rows, divider centered in the gap
    (padding is shared across the columns, so the accent rule above stays one continuous line) */
@@ -2261,3 +2261,13 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 @media (max-width: 720px) {
   .qid-page-hero--field:not(.qid-res-hero):not(.qid-article-hero) { padding-bottom: 3rem; }
 }
+
+/* F56: Compare Plans, narrower Feature column and five equal plan columns wide enough for Government (180px at full width) */
+@media (min-width: 1280px) {
+  .qid-compare--5 { table-layout: fixed; }
+  .qid-compare--5 thead th:first-child { width: 26%; }
+  .qid-compare--5 thead th:not(:first-child), .qid-compare--5 td { width: auto; }
+  .qid-compare--5 th[scope="row"] { text-wrap: balance; }
+}
+/* F56: thicker plan color bands at the top of the Compare Plans columns (4px to 6px) */
+.qid-compare--5 thead th[class*="qid-col--"]::before { height: 6px; }
