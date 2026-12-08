@@ -2189,3 +2189,70 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 @media (max-width: 480px) {
   .qid-hero__actions, .qid-page-hero__actions, .qid-close__actions, .qid-biz__actions { display: inline-flex; flex-direction: column; align-items: stretch; align-self: flex-start; justify-self: start; max-width: 100%; }
 }
+
+/* ==========================================================================
+   FORTH Feedback fixes, Dec 8 2026 (approved: F39–F42, F45–F47, F49–F51, F53, F54, F57, F59)
+   ========================================================================== */
+
+/* F39: section h2s get room between wrapped lines */
+.qid-section h2 { line-height: 1.12; }
+
+/* F49: inner-page hero h1s */
+.qid-page-hero h1 { line-height: 1.1; }
+
+/* F41: one gap from h2 to its lede, sitewide */
+.qid-section h2:not(.qid-visually-hidden) + p, .qid-section h2 + .qid-close__sub { margin-top: 1.5rem; }
+
+/* F46: FAQ intro matches the other section ledes */
+.qid-faq-grid h2 + p { font-size: var(--qid-step-1); }
+
+/* F40: home hero lede matches the section ledes (20px; 17px below 920px, was 15px) */
+.qid-hero--video .qid-hero__lede { font-size: var(--qid-step-1); }
+@media (max-width: 920px) { .qid-hero--video .qid-hero__lede { font-size: var(--qid-step-0); } }
+
+/* F50, F53, F59: card titles, one style: 1.2 line-height, 12px to the body */
+.qid-step h3, .qid-feature h3, .qid-points h3, .qid-tile h3, .qid-principles h3 { line-height: 1.2; }
+.qid-step h3 + p, .qid-feature h3 + p, .qid-points h3 + p, .qid-tile h3 + p { margin-top: .75rem; }
+
+/* F54: tile body text at the card-body size */
+.qid-tile p { font-size: var(--qid-step-0); }
+
+/* F45: plan description on the blue Organizations card passes 4.5:1 */
+.qid-plan--dark .qid-plan__who { color: rgba(255, 255, 255, .8); }
+
+/* F42: equal text widths in the four-column step rows, divider centered in the gap
+   (padding is shared across the columns, so the accent rule above stays one continuous line) */
+.qid-steps { --qid-steps-gap: clamp(2.5rem, 4.2vw, 4rem); }
+@media (min-width: 1061px) {
+  .qid-steps > .qid-step:nth-child(4n+1) { --qid-i: 0; }
+  .qid-steps > .qid-step:nth-child(4n+2) { --qid-i: 1; }
+  .qid-steps > .qid-step:nth-child(4n+3) { --qid-i: 2; }
+  .qid-steps > .qid-step:nth-child(4n+4) { --qid-i: 3; }
+  .qid-steps > .qid-step:nth-child(n) { padding-left: calc(var(--qid-steps-gap) * var(--qid-i) / 4); padding-right: calc(var(--qid-steps-gap) * (3 - var(--qid-i)) / 4); }
+  .qid-steps > .qid-step::before { left: calc(var(--qid-steps-gap) * (var(--qid-i) - 2) / 4); }
+}
+@media (min-width: 601px) and (max-width: 1060px) {
+  .qid-steps > .qid-step:nth-child(2n+1) { padding-left: 0; padding-right: calc(var(--qid-steps-gap) / 2); }
+  .qid-steps > .qid-step:nth-child(2n) { padding-left: calc(var(--qid-steps-gap) / 2); padding-right: 0; }
+}
+
+/* F59: in the four-column principles row, bodies start on one line even when a title wraps */
+@media (min-width: 1061px) {
+  .qid-steps--principles { grid-template-rows: auto 1fr; }
+  .qid-steps--principles > .qid-step { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
+
+@media (max-width: 600px) {
+  /* F40, F51: on phones, hero and section ledes share one size (17px) */
+  .qid-page-hero__lede,
+  .qid-section h2:not(.qid-visually-hidden) + p, .qid-section h2 + .qid-close__sub { font-size: var(--qid-step-0); line-height: 1.55; }
+
+  /* F47: stacked plan buttons all run the card width */
+  .qid-plan .qid-btn { align-self: stretch; }
+}
+
+/* F57: on phones, Pricing and How It Works heroes end 48px below the lede, like the other page heroes
+   (replaces the 7rem bottom set for the landscape in Mobile review #3) */
+@media (max-width: 720px) {
+  .qid-page-hero--field:not(.qid-res-hero):not(.qid-article-hero) { padding-bottom: 3rem; }
+}
