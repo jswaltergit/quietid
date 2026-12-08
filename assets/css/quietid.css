@@ -2173,3 +2173,18 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
   .qid-plan-list .qid-no { display: inline-block; width: .8rem; height: 2px; background: #c9cbe0; vertical-align: middle; }
   .qid-plan-list dd a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* Mobile review: photo stat boxes break the photo edge on phones (as on wide screens) instead of sitting inside it */
+@media (max-width: 720px) {
+  .qid-photo-wrap { overflow: visible; margin-top: 2.5rem !important; margin-bottom: 1.25rem; }
+  .qid-photo-wrap > .qid-photo, .qid-photo-wrap > picture, .qid-photo-wrap > img { border-radius: .75rem; overflow: hidden; }
+  .qid-photo-wrap .qid-callout--tl, .qid-focus .qid-photo-wrap .qid-callout--tl { top: -1.25rem; left: -.75rem; right: auto; }
+  .qid-photo-wrap .qid-callout--tr, .qid-focus .qid-photo-wrap .qid-callout--tr { top: -1.25rem; right: -.75rem; left: auto; }
+  .qid-photo-wrap .qid-callout--bl, .qid-focus .qid-photo-wrap .qid-callout--bl { bottom: -1.25rem; left: -.75rem; right: auto; }
+  .qid-photo-wrap .qid-callout--br, .qid-focus .qid-photo-wrap .qid-callout--br { bottom: -1.25rem; right: -.75rem; left: auto; }
+}
+
+/* Mobile review: when button pairs stack on phones they share one width (the wider label) */
+@media (max-width: 480px) {
+  .qid-hero__actions, .qid-page-hero__actions, .qid-close__actions, .qid-biz__actions { display: inline-flex; flex-direction: column; align-items: stretch; align-self: flex-start; justify-self: start; max-width: 100%; }
+}
