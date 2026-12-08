@@ -2200,8 +2200,13 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F49: inner-page hero h1s */
 .qid-page-hero h1 { line-height: 1.1; }
 
-/* F41: one gap from h2 to its lede, sitewide */
-.qid-section h2:not(.qid-visually-hidden) + p, .qid-section h2 + .qid-close__sub { margin-top: 1.5rem; }
+/* F41: one gap from h2 to its lede, sitewide (16px, so the lede reads as part of the heading) */
+.qid-section h2:not(.qid-visually-hidden) + p, .qid-section h2 + .qid-close__sub { margin-top: 1rem; }
+
+/* Tighter heading groups: eyebrow to heading 16px, hero headline to lede 16px */
+.qid-kicker { margin-bottom: 1rem !important; }
+.qid-eyebrow { margin-bottom: 1rem; }
+.qid-page-hero h1 + .qid-page-hero__lede, .qid-hero h1 + .qid-hero__lede { margin-top: 1rem; }
 
 /* F46: FAQ intro matches the other section ledes */
 .qid-faq-grid h2 + p { font-size: var(--qid-step-1); }
@@ -2210,9 +2215,9 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-hero--video .qid-hero__lede { font-size: var(--qid-step-1); }
 @media (max-width: 920px) { .qid-hero--video .qid-hero__lede { font-size: var(--qid-step-0); } }
 
-/* F50, F53, F59: card titles, one style: 1.2 line-height, 12px to the body */
+/* F50, F53, F59: card titles, one style: 1.2 line-height, 8px to the body */
 .qid-step h3, .qid-feature h3, .qid-points h3, .qid-tile h3, .qid-principles h3 { line-height: 1.2; }
-.qid-step h3 + p, .qid-feature h3 + p, .qid-points h3 + p, .qid-tile h3 + p { margin-top: .75rem; }
+.qid-step h3 + p, .qid-feature h3 + p, .qid-points h3 + p, .qid-tile h3 + p { margin-top: .5rem; }
 
 /* F54: tile body text at the card-body size */
 .qid-tile p { font-size: var(--qid-step-0); }
