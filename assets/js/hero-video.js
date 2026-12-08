@@ -109,7 +109,9 @@
   var live = [], lastSpawn = 0;
   var draw = function (now) {
     if (!geo) measure();
-    var g0 = geo, hb = g0.hb, phase = svg.getAttribute('data-phase');
+    /* line ends are placed against the hero's live position: the cached one goes stale once the page has scrolled
+       (geo is re-measured when a row animation ends, which can happen mid-scroll) */
+    var g0 = geo, hb = hero.getBoundingClientRect(), phase = svg.getAttribute('data-phase');
     var since = onAt === null ? -1 : now - onAt;
     svg.style.opacity = (since >= 0 && g0.clear) ? 1 : 0;
     var grow = since < 0 ? 0 : Math.min(1, since / 1100); grow = 1 - Math.pow(1 - grow, 3);
