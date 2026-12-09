@@ -400,7 +400,7 @@
   var wrap = table.closest('.qid-compare-wrap'), section = wrap.parentNode;
   var heads = [].slice.call(table.querySelectorAll('thead th')).slice(1);
   var rows = [].slice.call(table.querySelectorAll('tbody tr'));
-  var groups = [{ label: 'For Individuals and Households', cols: ['ind', 'duo', 'fam'] }, { label: 'For Enterprises', cols: ['gov', 'org'] }];
+  var groups = [{ label: 'For Individuals and Households', cols: ['free', 'ind', 'duo', 'fam'] }, { label: 'For Enterprises', cols: ['gov', 'org'] }];
   var tabs = document.createElement('div'); tabs.className = 'qid-plan-tabs';
   var list = document.createElement('div'); list.className = 'qid-plan-list'; list.id = 'qid-plan-list'; list.setAttribute('role', 'tabpanel');
   var buttons = [];
@@ -438,5 +438,5 @@
   });
   section.insertBefore(tabs, wrap); section.insertBefore(list, wrap);
   section.classList.add('qid-compare-js');
-  show(0);
+  var first = heads.map(key).indexOf('ind'); show(first < 0 ? 0 : first);
 })();
