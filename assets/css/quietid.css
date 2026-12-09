@@ -2311,9 +2311,8 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-plans--4, .qid-plans--pair { gap: 1rem; }
 @media (max-width: 720px) { .qid-plan-list.qid-col--free { --col: #9aa0b5; } }
 
-/* Legal pages (Privacy Policy, Terms of Service) and other text pages: the article's simple header (plain navy band
-   with a small label, title on light gray) and long-form text styled for pasted legal copy. */
-.qid-legal-hero__label { margin: 0; color: rgba(255, 255, 255, .78); font-size: var(--qid-step--1); font-weight: 500; }
+/* Legal pages (Privacy Policy, Terms of Service) and other text pages: a simple header (site header, then the title on
+   light gray, like an article) and long-form text styled for pasted legal copy. */
 .qid-legal-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .qid-legal { font-size: var(--qid-step-0); line-height: 1.7; }
 .qid-legal > p:first-child { font-size: inherit; line-height: inherit; }
@@ -2324,6 +2323,7 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-legal h2, .qid-legal h3, .qid-legal h4 { margin-bottom: 0; }
 .qid-legal > h2:first-child, .qid-legal > h3:first-child { margin-top: 0; }
 .qid-legal > h2 + *, .qid-legal > h3 + *, .qid-legal > h4 + * { margin-top: .6rem; }
+.qid-legal > h2 + h3 { margin-top: 1.25rem; }
 .qid-legal a { color: var(--qid-blue); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .qid-legal strong, .qid-legal b { font-weight: 600; }
 .qid-legal ol { list-style: decimal; padding-left: 1.5rem; }
