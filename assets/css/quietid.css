@@ -2310,3 +2310,31 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* F60: a little less space between plan cards (both Pricing rows keep the same gap so their edges line up) */
 .qid-plans--4, .qid-plans--pair { gap: 1rem; }
 @media (max-width: 720px) { .qid-plan-list.qid-col--free { --col: #9aa0b5; } }
+
+/* Legal pages (Privacy Policy, Terms of Service) and other text pages: the article's simple header (plain navy band
+   with a small label, title on light gray) and long-form text styled for pasted legal copy. */
+.qid-legal-hero__label { margin: 0; color: rgba(255, 255, 255, .78); font-size: var(--qid-step--1); font-weight: 500; }
+.qid-legal-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.qid-legal { font-size: var(--qid-step-0); line-height: 1.7; }
+.qid-legal > p:first-child { font-size: inherit; line-height: inherit; }
+.qid-legal > * + * { margin-top: 1rem; }
+.qid-legal h2 { margin-top: 2.75rem; font-size: var(--qid-step-2); letter-spacing: -.015em; line-height: 1.25; }
+.qid-legal h3 { margin-top: 2rem; font-size: var(--qid-step-1); line-height: 1.35; }
+.qid-legal h4 { margin-top: 1.5rem; font-size: var(--qid-step-0); font-weight: 600; letter-spacing: 0; }
+.qid-legal h2, .qid-legal h3, .qid-legal h4 { margin-bottom: 0; }
+.qid-legal > h2:first-child, .qid-legal > h3:first-child { margin-top: 0; }
+.qid-legal > h2 + *, .qid-legal > h3 + *, .qid-legal > h4 + * { margin-top: .6rem; }
+.qid-legal a { color: var(--qid-blue); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.qid-legal strong, .qid-legal b { font-weight: 600; }
+.qid-legal ol { list-style: decimal; padding-left: 1.5rem; }
+.qid-legal ol ol { list-style: lower-alpha; }
+.qid-legal ol ol ol { list-style: lower-roman; }
+.qid-legal li > ul, .qid-legal li > ol { margin-top: .5rem; }
+.qid-legal li + li { margin-top: .4rem; }
+.qid-legal ol > li::marker { font-weight: 600; color: var(--qid-navy); }
+.qid-legal figure { margin: 1.5rem 0 0; }
+.qid-legal table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--qid-step--1); line-height: 1.5; }
+.qid-legal th, .qid-legal td { min-width: 9rem; padding: .7rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(20, 28, 81, .12); }
+.qid-legal th { font-weight: 600; background: var(--qid-mist); }
+.qid-legal hr { margin: 2.5rem 0; border: 0; border-top: 1px solid rgba(20, 28, 81, .12); }
+.qid-legal blockquote { font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: 0; margin: 1.5rem 0; }
