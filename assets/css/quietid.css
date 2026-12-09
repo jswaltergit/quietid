@@ -2099,9 +2099,9 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-res-bar { background: #e6e8f2; border-bottom-color: rgba(20, 28, 81, .08); }
 
 /* F34: bulleted lists in body copy use small square QuietID-blue bullets (articles now, any future body-copy lists too) */
-.qid-article ul:not(.qid-checks) { list-style: none; padding-left: 1.35rem; }
+.qid-article ul:not(.qid-checks) { list-style: none; padding-left: 1rem; }
 .qid-article ul:not(.qid-checks) > li { position: relative; }
-.qid-article ul:not(.qid-checks) > li::before { content: ""; position: absolute; left: -1.35rem; top: calc(.85em - 3px); width: 6px; height: 6px; background: var(--qid-signal); }
+.qid-article ul:not(.qid-checks) > li::before { content: ""; position: absolute; left: -1rem; top: calc(.85em - 3px); width: 6px; height: 6px; background: var(--qid-signal); }
 
 /* F35, F36: less space between article subheads and the text that follows */
 .qid-article > h2 + * { margin-top: .75rem; }
@@ -2330,8 +2330,6 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-legal ol ol { list-style: lower-alpha; }
 .qid-legal ol ol ol { list-style: lower-roman; }
 .qid-legal li > ul, .qid-legal li > ol { margin-top: .5rem; }
-.qid-legal ul:not(.qid-checks) { padding-left: 1rem; }
-.qid-legal ul:not(.qid-checks) > li::before { left: -1rem; }
 .qid-legal li + li { margin-top: .4rem; }
 .qid-legal ol > li::marker { font-weight: 600; color: var(--qid-navy); }
 .qid-legal figure { margin: 1.5rem 0 0; }
