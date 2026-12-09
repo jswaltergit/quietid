@@ -150,7 +150,7 @@
     };
     var params = new URLSearchParams(location.search);
     var plan = params.get('plan');
-    if (plan && !/^[a-z-]+$/.test(plan)) plan = null; /* only plan slugs (individual, duo, family) */
+    if (plan && !/^[a-z-]+$/.test(plan)) plan = null; /* only plan slugs (free, individual, duo, family) */
     if (plan) { var r = stepper.querySelector('input[name="plan"][value="' + plan + '"]'); if (r) r.checked = true; }
     var syncPlan = function () {
       var c = stepper.querySelector('input[name="plan"]:checked');
