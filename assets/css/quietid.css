@@ -1068,7 +1068,7 @@ main a:not(.qid-btn):hover { text-decoration-color: currentColor; }
 /* radar rings: the scan motif, very faint, anchored to a corner */
 section:has(> .qid-faq-grid), section:has(#plans-title), section:has(#principles-title), section:has(#limits-title) { overflow: clip; }
 section:has(> .qid-faq-grid)::after, section:has(#plans-title)::after, section:has(#principles-title)::after, section:has(#limits-title)::after {
-  content: ""; position: absolute; z-index: 0; pointer-events: none; width: 46rem; height: 46rem; border-radius: 50%;
+  content: ""; position: absolute; z-index: 0; pointer-events: none; width: 46rem; height: 46rem; /* square, not round: the rings' diagonal line runs past the outer ring (Dec 9) */
   background: url("../img/radar-rings.svg") center / contain no-repeat; /* Jeff's Illustrator rings (Dec 9): solid left halves, fading right arcs, at 7% */ }
 section:has(> .qid-faq-grid)::after { left: -16rem; top: -20rem; bottom: auto; }
 section:has(#plans-title)::after { right: -14rem; top: -12rem; }
