@@ -1303,7 +1303,7 @@ section:has(> .qid-split):not(.qid-section--gray):not(.qid-band) { background: r
 html.qid-menu-open, html.qid-menu-open body { overflow: hidden; }
 @keyframes qid-menu-in { from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }
 @media (max-width: 920px) {
-  .qid-header { --qid-bar-h: 4.5rem; }
+  .qid-header { --qid-bar-h: 5.5rem; }
   .qid-header--overlay { --qid-bar-h: 5.5rem; }
   .qid-header--overlay.is-scrolled { --qid-bar-h: 3.75rem; }
   .qid-header[data-menu="open"] { position: fixed; top: 0; right: 0; bottom: 0; left: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--qid-navy); }
@@ -2338,3 +2338,20 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 .qid-legal th { font-weight: 600; background: var(--qid-mist); }
 .qid-legal hr { margin: 2.5rem 0; border: 0; border-top: 1px solid rgba(20, 28, 81, .12); }
 .qid-legal blockquote { font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: 0; margin: 1.5rem 0; }
+
+/* Mobile review (Jeff, Dec 9): one header height on phones — the navy-header pages use the taller 88px bar of the photo-header pages, so the logo doesn't jump between pages */
+@media (max-width: 920px) {
+  .qid-header__bar { min-height: 5.5rem; }
+}
+
+/* Mobile review (Jeff, Dec 9): How It Works steps on phones — slimmer color bars that run to the left edge of the screen, smaller numbers */
+@media (max-width: 600px) {
+  .qid-process > li { margin-left: calc(-1 * var(--qid-gutter)); grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 1.25rem; background-size: calc(100% - 2.5rem) 1px; }
+  .qid-process > li:first-child { background-size: calc(100% - 2.5rem) 1px, calc(100% - 2.5rem) 1px; }
+  .qid-process > li::after { left: .375rem; top: 1.85rem; width: 1.75rem; height: 1.75rem; font-size: .875rem; }
+}
+
+/* Mobile review (Jeff, Dec 9): more room between the overhanging photo stat boxes and the text above and below */
+@media (max-width: 720px) {
+  .qid-photo-wrap, .qid-focus > .qid-photo-wrap { margin-top: 2.75rem !important; margin-bottom: 2.75rem !important; }
+}
