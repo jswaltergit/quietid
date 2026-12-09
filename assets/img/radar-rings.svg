@@ -21,7 +21,7 @@
     </style>
     <linearGradient id="linear-gradient" x1="236.2089175" y1="232.6383262" x2="200.0678138" y2="194.2384035" gradientTransform="translate(293.3383789 -121.5047349) rotate(45)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#141c51"/>
-      <stop offset=".9996197" stop-color="#141c51" stop-opacity="0"/>
+      <stop offset=".9996197" stop-color="#141c51" stop-opacity=".1"/>
     </linearGradient>
     <linearGradient id="linear-gradient1" x1="229.8381224" y1="162.1312661" x2="232.6616461" y2="211.8252837" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#linear-gradient"/>
     <linearGradient id="linear-gradient2" x1="252.805184" y1="156.749078" x2="253.3698887" y2="250.4900656" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#linear-gradient"/>
