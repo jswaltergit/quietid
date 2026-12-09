@@ -2297,13 +2297,10 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 @media (max-width: 920px) { .qid-plans--4 { grid-template-columns: 1fr; } }
 
 /* Compare Plans with six plans */
-.qid-compare--6 { min-width: 60rem; }
-.qid-compare--6 .qid-col--free { --col: #9aa0b5; --col-b: #c9cbe0; }
-.qid-compare--6 tr > :nth-child(2) .qid-yes { border-color: var(--qid-blue); }
-.qid-compare--6 tr > :nth-child(3) .qid-yes { border-color: var(--qid-blue); }
-.qid-compare--6 tr > :nth-child(4) .qid-yes { border-color: #3f9e85; }
-.qid-compare--6 tr > :nth-child(5) .qid-yes { border-color: #8a5fa3; }
-.qid-compare--6 tr > :nth-child(6) .qid-yes { border-color: #4d63e8; }
-.qid-compare--6 tr > :nth-child(7) .qid-yes { border-color: #2f7bff; }
+.qid-compare--6 { min-width: max(60rem, calc(14rem + var(--qid-cols, 6) * 8rem)); }
+.qid-compare--5 .qid-col--free { --col: #9aa0b5; --col-b: #c9cbe0; }
+/* columns follow the plan cards, so check colors come from each cell's plan class, not its position */
+.qid-compare--5 tr > [class*="qid-col--"] .qid-yes { border-color: var(--col); }
+.qid-compare--5 tr > td.qid-col--free .qid-yes { border-color: var(--qid-blue); }
 @media (min-width: 1280px) { .qid-compare--6 thead th:first-child { width: 22%; } }
 @media (max-width: 720px) { .qid-plan-list.qid-col--free { --col: #9aa0b5; } }

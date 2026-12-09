@@ -393,6 +393,40 @@
   });
 })();
 
+/* Compare Plans follows the plan cards (Dec 9): a column per card, in card order; a card that's gone drops its column,
+   a further card of the same plan adds a copy headed with that card's title. (WordPress builds the table on the server.) */
+(function () {
+  var table = document.querySelector('.qid-compare--5');
+  var cards = [].slice.call(document.querySelectorAll('.qid-plans .qid-plan'));
+  if (!table || !cards.length || table.hasAttribute('data-cards')) return;
+  function planKey(el) { var k = (el.className.match(/qid-plan--(\w+)/g) || []).map(function (c) { return c.slice(10); }).filter(function (c) { return c !== 'dark'; }); return k[k.length - 1]; }
+  function colKey(th) { var m = th.className.match(/qid-col--(\w+)/); return m ? m[1] : ''; }
+  var heads = [].slice.call(table.querySelectorAll('thead th')).slice(1);
+  var byKey = {}; heads.forEach(function (h, i) { byKey[colKey(h)] = i; });
+  var seen = {}, cols = [];
+  cards.forEach(function (c) {
+    var k = planKey(c); if (!k || !(k in byKey)) return;
+    seen[k] = (seen[k] || 0) + 1;
+    var h3 = c.querySelector('h3');
+    cols.push({ src: byKey[k], key: k, ent: !!c.closest('.qid-plans--pair'), title: seen[k] > 1 && h3 ? h3.textContent.trim() : null });
+  });
+  [].slice.call(table.querySelectorAll('tr')).forEach(function (tr) {
+    var cells = [].slice.call(tr.children), first = cells[0];
+    var next = cols.map(function (c) {
+      var n = cells[c.src + 1].cloneNode(true);
+      n.classList.add('qid-col--' + c.key);
+      if (n.tagName === 'TH') {
+        if (c.ent) n.setAttribute('data-group', 'ent');
+        if (c.title) n.firstChild.textContent = c.title;
+      }
+      return n;
+    });
+    tr.textContent = ''; tr.appendChild(first); next.forEach(function (n) { tr.appendChild(n); });
+  });
+  table.classList.toggle('qid-compare--6', cols.length >= 6);
+  table.style.setProperty('--qid-cols', cols.length);
+})();
+
 /* Mobile review #4: Compare Plans on phones — plan tabs over one list, built from the table (CSS shows it up to 720px) */
 (function () {
   var table = document.querySelector('.qid-compare--5');
@@ -400,7 +434,8 @@
   var wrap = table.closest('.qid-compare-wrap'), section = wrap.parentNode;
   var heads = [].slice.call(table.querySelectorAll('thead th')).slice(1);
   var rows = [].slice.call(table.querySelectorAll('tbody tr'));
-  var groups = [{ label: 'For Individuals and Households', cols: ['free', 'ind', 'duo', 'fam'] }, { label: 'For Enterprises', cols: ['gov', 'org'] }];
+  function isEnt(h) { return h.getAttribute('data-group') === 'ent'; }
+  var groups = [{ label: 'For Individuals and Households', ent: false }, { label: 'For Enterprises', ent: true }];
   var tabs = document.createElement('div'); tabs.className = 'qid-plan-tabs';
   var list = document.createElement('div'); list.className = 'qid-plan-list'; list.id = 'qid-plan-list'; list.setAttribute('role', 'tabpanel');
   var buttons = [];
@@ -419,11 +454,12 @@
     list.innerHTML = html + '</dl>';
   }
   groups.forEach(function (g) {
+    if (!heads.some(function (h) { return isEnt(h) === g.ent; })) return;
     var box = document.createElement('div'); box.className = 'qid-plan-tabs__group';
     box.innerHTML = '<p class="qid-plan-tabs__label">' + g.label + '</p>';
     var row = document.createElement('div'); row.className = 'qid-plan-tabs__row'; row.setAttribute('role', 'tablist'); row.setAttribute('aria-label', g.label);
     heads.forEach(function (h, i) {
-      if (g.cols.indexOf(key(h)) < 0) return;
+      if (isEnt(h) !== g.ent) return;
       var b = document.createElement('button');
       b.type = 'button'; b.id = 'qid-plan-tab-' + i; b.dataset.i = i; b.textContent = name(h);
       b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'qid-plan-list');
