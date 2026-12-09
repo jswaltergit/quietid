@@ -2302,5 +2302,11 @@ html.qid-js .qid-track--static .qid-track__steps li::before, html.qid-js .qid-tr
 /* columns follow the plan cards, so check colors come from each cell's plan class, not its position */
 .qid-compare--5 tr > [class*="qid-col--"] .qid-yes { border-color: var(--col); }
 .qid-compare--5 tr > td.qid-col--free .qid-yes { border-color: var(--qid-blue); }
-@media (min-width: 1280px) { .qid-compare--6 thead th:first-child { width: 22%; } }
+@media (min-width: 1280px) { .qid-compare--6 thead th:first-child { width: 20%; } }
+/* FORTH Feedback F61 (Dec 9): six plan headers fit their columns, so "Organizations" centres instead of spilling right */
+.qid-compare--6 thead th:not(:first-child) { padding-left: .5rem; padding-right: .5rem; }
+/* F62: thicker plan colour bar on the Compare Plans headers */
+.qid-compare--5 thead th[class*="qid-col--"]::before { height: 8px; }
+/* F60: a little less space between plan cards (both Pricing rows keep the same gap so their edges line up) */
+.qid-plans--4, .qid-plans--pair { gap: 1rem; }
 @media (max-width: 720px) { .qid-plan-list.qid-col--free { --col: #9aa0b5; } }
