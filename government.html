@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/quietid.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I sign up on my own, or does my agency have to?", "acceptedAnswer": {"@type": "Answer", "text": "Either. Agencies can provide access if they are enrolled, or individuals can enroll directly if their agency is not."}}, {"@type": "Question", "name": "Will my agency see my personal information?", "acceptedAnswer": {"@type": "Answer", "text": "No. Agencies see coverage and progress; your listings and details stay between you and QuietID."}}, {"@type": "Question", "name": "Is my data used for anything outside of QuietID?", "acceptedAnswer": {"@type": "Answer", "text": "Never. We do not sell or share your data outside of our secure system."}}, {"@type": "Question", "name": "Can you remove public records?", "acceptedAnswer": {"@type": "Answer", "text": "Government records at the source, such as property or court filings, can’t be removed, but we remove the broker and online profiles built from them."}}, {"@type": "Question", "name": "Is my family covered?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Spouses and household members can be covered, each with their own dashboard."}}]}</script>
 </head>
 <body>
 <a class="qid-skip" href="#main">Skip to content</a>
@@ -66,7 +67,7 @@
         </ul>
       </div>
       <aside class="qid-hero-card" aria-labelledby="protect-title">
-        <h2 id="protect-title">Who We Protect</h2>
+        <p class="qid-hero-card__title" id="protect-title">Who We Protect</p>
         <ul>
           <li>Elected and appointed officials</li>
           <li>Agency staff and contractors</li>
@@ -188,7 +189,7 @@
           <button class="qid-btn qid-btn--primary" type="submit">Request a Consultation</button>
           <p class="qid-form__fine">Please don&rsquo;t include personnel names, home addresses, or other sensitive details. We’ll only use these details to respond to you.</p>
         </div>
-        <div class="qid-form__done" role="status">
+        <div class="qid-form__done" role="status" hidden>
           <img src="assets/img/QuietID_Mark_Web.svg" alt="" width="48" height="48">
           <h3>Thank You.</h3>
           <p>A member of our team will contact you.</p>
@@ -238,15 +239,15 @@
         <p class="qid-footer__by">Powered by <a href="https://www.veilant.com">Veilant</a></p>
       </div>
       <div>
-        <h2>Product</h2>
+        <p class="qid-footer__label">Product</p>
         <ul><li><a href="government.html">Government &amp; Public Service</a></li><li><a href="plans-enterprise.html">Organizations</a></li><li><a href="plans-individuals.html">Individuals &amp; Families</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="how-it-works.html">How It Works</a></li></ul>
       </div>
       <div>
-        <h2>Company</h2>
+        <p class="qid-footer__label">Company</p>
         <ul><li><a href="about.html">About Us</a></li><li><a href="about.html#security">Security</a></li><li><a href="about.html#contact">Contact</a></li></ul>
       </div>
       <div>
-        <h2>Account</h2>
+        <p class="qid-footer__label">Account</p>
         <ul><li><a href="login.html">Login</a></li><li><a href="pricing.html">Sign Up</a></li></ul>
       </div>
     </div>

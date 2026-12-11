@@ -330,7 +330,8 @@ p { margin: 0; text-wrap: pretty; }
 .qid-footer__top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; }
 .qid-footer img { width: 8rem; }
 .qid-footer__by { margin-top: 1rem; max-width: 18rem; }
-.qid-footer h2 { font-size: var(--qid-step--1); font-weight: 600; color: var(--qid-white); letter-spacing: 0; margin-bottom: .75rem; }
+.qid-footer h2, .qid-footer .qid-footer__label { font-size: var(--qid-step--1); font-weight: 600; color: var(--qid-white); letter-spacing: 0; margin-bottom: .75rem; }
+.qid-footer .qid-footer__label { line-height: 1.05; }
 .qid-footer ul { list-style: none; margin: 0; padding: 0; }
 .qid-footer li { padding: .3rem 0; }
 .qid-footer a { color: rgba(255, 255, 255, .78); text-decoration: none; }
@@ -494,6 +495,7 @@ html.qid-js .qid-dash:not(.is-in) .qid-score__meter i { left: 82%; }
 /* hero side card */
 .qid-hero-card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 1rem; padding: 1.75rem; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .qid-hero-card h2 { font-size: var(--qid-step-1); letter-spacing: -.01em; }
+.qid-hero-card .qid-hero-card__title { font-size: var(--qid-step-1); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
 .qid-hero-card ul { list-style: none; margin: 1rem 0 0; padding: 0; }
 .qid-hero-card li { display: flex; gap: .85rem; align-items: center; padding: .9rem 0; border-top: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .9); line-height: 1.4; }
 .qid-hero-card li .qid-icon { color: var(--qid-signal); }
@@ -1043,7 +1045,7 @@ main a:not(.qid-btn):hover { text-decoration-color: currentColor; }
 /* footer: an accent rule along the top */
 .qid-footer { position: relative; border-top: 0; }
 .qid-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--qid-accent-line); opacity: .85; }
-.qid-footer h2 { letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: rgba(255, 255, 255, .55); }
+.qid-footer h2, .qid-footer .qid-footer__label { letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: rgba(255, 255, 255, .55); }
 
 /* comparison table: accent ticks */
 .qid-compare .qid-yes { border-color: var(--qid-sky); }

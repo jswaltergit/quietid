@@ -107,7 +107,7 @@
       e.preventDefault();
       form.classList.add('is-sent');
       var done = form.querySelector('.qid-form__done');
-      if (done) { done.setAttribute('tabindex', '-1'); done.focus(); }
+      if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
     });
   });
 
